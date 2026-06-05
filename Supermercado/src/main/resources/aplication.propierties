@@ -1,0 +1,13 @@
+#CONFIGURACION CON VARIABLES DE ENTORNO.
+#CONFIGURACION DE JPA Y POSTGRES.
+
+spring.application.name=supermercado
+
+spring.datasource.url=${DB_URL}
+# Credenciales
+spring.datasource.username=${DB_USER_NAME}
+spring.datasource.password=${DB_PASSWORD}
+
+spring.jpa.database-platform=${DB_PLATFORM}
+spring.jpa.hibernate.ddl-auto=update
+server.port=8080

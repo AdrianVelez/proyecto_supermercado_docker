@@ -1,0 +1,33 @@
+version: "3"
+services: 
+  supermercado:
+    build:
+      context: ./Supermercado
+      dockerfile: Dockerfile
+    mem_limit: 512m
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://pruebatecsuper:5432/supermercado
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=Enable01
+      - SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.postgresql.Driver
+      - SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.PostgreSQLDialect
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+    restart: always
+    depends_on:
+      pruebatecsuper:
+          condition: service_healthy
+  pruebatecsuper:
+    image: postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=supermercado
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=Enable01
+    restart: always
+    healthcheck:
+      test: ["CMD", "pg_isready", "ping", "-h","localhost"]
+      timeout: 10s
+      retries: 10
